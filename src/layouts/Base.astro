@@ -1,0 +1,88 @@
+---
+// 모든 페이지의 바깥 틀: 문서 머리(제목 · 설명 · 글꼴) + 머리말 + 본문 자리 + 꼬리말
+import '../styles/tokens.css';
+import '../styles/site.css';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** 견본 글이 보이고 있는지 */
+  sample?: boolean;
+  /** 첫 화면(그래프 ↔ 카드 보기와 인트로가 있다) */
+  home?: boolean;
+}
+const { title, description = SITE.description, sample = false, home = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const pageTitle = title ? `${title} · ${SITE.name}` : SITE.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// 머리의 짧은 스크립트(첫 화면에만): 화면이 그려지기 전에 두 가지를 정한다(잠깐 다른 모습이 비치지 않게).
+//   ① 처음 보기 — 이 탭에서 고른 것이 있으면 그것, 없으면 넓은 화면은 그래프 · 좁은 화면은 카드. 분야 주소(#b-…)로 들어오면 카드.
+//   ② 인트로를 틀지 — 그래프 보기로 탭마다 처음 한 번. 움직임 줄이기 설정이면 틀지 않는다. 그래프 스크립트가 4초 안에 준비되지 않으면 덮개를 걷는다.
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={title ? 'article' : 'website'} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    {
+      home && (
+        <script is:inline>
+          (function () {
+            var d = document.documentElement, q = new URLSearchParams(location.search), i = q.get('intro'), seen = false, view = null;
+            try { seen = sessionStorage.getItem('devlog-intro') === '1'; view = sessionStorage.getItem('devlog-view'); } catch (e) {}
+            if (q.get('view')) view = q.get('view');
+            if (/^#b-/.test(location.hash)) view = 'cards';
+            if (view !== 'graph' && view !== 'cards') view = innerWidth < 720 ? 'cards' : 'graph';
+            d.dataset.view = view;
+            if (view === 'graph' && (q.has('t') || i === '1' || (i !== '0' && !seen && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches))) {
+              d.classList.add('intro-on');
+              setTimeout(function () { if (!window.__introReady) d.classList.remove('intro-on'); }, 4000);
+            }
+          })();
+        </script>
+      )
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <header class="top wrap">
+      <a class="brand" href={base} aria-label={`${SITE.name}, 첫 화면으로`}>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 6.5v4a4 4 0 0 0 4 4h10M5 6.5h14" stroke="var(--c-navy)" stroke-width="1.8" stroke-linecap="round"></path>
+          <circle cx="5" cy="6.5" r="2.6" fill="var(--c-navy)"></circle>
+          <circle cx="19" cy="6.5" r="2.1" fill="var(--c-white)" stroke="var(--c-blue)" stroke-width="1.6"></circle>
+          <circle cx="19" cy="14.5" r="2.1" fill="var(--c-white)" stroke="var(--c-blue)" stroke-width="1.6"></circle>
+        </svg>
+        <span><b>E-Advisor</b>제작 기록</span>
+      </a>
+      {sample && <span class="badge" title="실제 글을 올리기 전에 자리를 잡아 둔 견본이에요">견본 글</span>}
+      {
+        SITE.github && (
+          <a class="gh" href={SITE.github} target="_blank" rel="noopener">
+            GitHub
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 4h6v6M12 4 4.5 11.5" />
+            </svg>
+          </a>
+        )
+      }
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot wrap">
+      <p><b>{SITE.name}</b>{SITE.description}</p>
+    </footer>
+  </body>
+</html>

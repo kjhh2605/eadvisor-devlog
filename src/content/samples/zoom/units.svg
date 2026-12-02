@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" font-family="Pretendard, sans-serif">
+  <rect width="680" height="220" rx="12" fill="#eef3fe"/>
+  <g fill="none" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round">
+    <path d="M60 110H620"/>
+    <path d="M60 110C140 110 140 60 220 60H620" stroke="#8fb8ff"/>
+    <path d="M60 110C140 110 140 160 220 160H620" stroke="#8fb8ff"/>
+  </g>
+  <g fill="#fff" stroke="#1e3a8a" stroke-width="2"><circle cx="60" cy="110" r="6"/><circle cx="250" cy="110" r="5"/><circle cx="400" cy="110" r="5"/><circle cx="520" cy="110" r="5"/></g>
+  <circle cx="620" cy="110" r="6" fill="#3b7bf6"/>
+  <g font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle"><text x="155" y="196">4년</text><text x="325" y="196">1년</text><text x="460" y="196">1학기</text><text x="570" y="196">1개월</text></g>
+  <g stroke="#c3ccdd" stroke-dasharray="2 5"><path d="M250 30V180"/><path d="M400 30V180"/><path d="M520 30V180"/></g>
+</svg>

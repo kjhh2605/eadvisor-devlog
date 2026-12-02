@@ -1,0 +1,31 @@
+---
+// 첫 화면 머리: 이 페이지가 무엇인지(제목 · 소개)와 어디서부터 읽으면 되는지
+import { SITE } from '../data/site';
+import { postUrl, readingOrder, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+const first = readingOrder(posts)[0];
+const since = SITE.start.date.replaceAll('-', '.');
+---
+
+<section class="hero wrap">
+  <div>
+    <p class="eyebrow">{since}부터{posts.length > 0 && ` · 결정 ${posts.length}편`}</p>
+    <h1><span>{SITE.hero.title[0]}</span><b>{SITE.hero.title[1]}</b></h1>
+    {
+      first && (
+        <div class="acts">
+          <a class="btn" href={postUrl(first.id)}>
+            첫 결정부터 읽기
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg>
+          </a>
+          <a class="lnk" href="#views">골라서 읽기</a>
+        </div>
+      )
+    }
+  </div>
+  <div class="lead">{SITE.hero.lead.map((line) => <p>{line}</p>)}</div>
+</section>

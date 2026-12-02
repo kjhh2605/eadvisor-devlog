@@ -1,0 +1,29 @@
+---
+// 결정의 흐름(그래프 보기). 서비스의 4년 로드맵과 같은 요소로 그린다: 그리기는 src/scripts/roadmap/home.js가 아래 JSON 데이터로 한다.
+// 무대 좌표(폭 1200)에 그려 화면 폭에 맞춰 통째로 줄어든다. 좁은 화면에서는 읽히는 크기까지만 줄고 옆으로 넘겨 본다.
+import { graphData, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+---
+
+<div class="graph" id="graph">
+  <div class="g-scroll" id="gScroll">
+    <svg class="stg" id="gSvg" role="group" aria-label="분야마다 결정을 날짜 순서대로 놓은 그래프. 점을 누르면 그 글이 열려요."></svg>
+  </div>
+  <div class="g-tip" id="gTip" hidden></div>
+</div>
+
+<div id="intro" aria-hidden="true">
+  <div id="veil"></div>
+  <canvas id="fx"></canvas>
+  <p id="itx"></p>
+  <button type="button" id="skip" tabindex="-1">건너뛰기</button>
+</div>
+
+<script type="application/json" id="roadmap-data" set:html={JSON.stringify(graphData(posts))} />
+<script>
+  import '../scripts/roadmap/home.js';
+</script>

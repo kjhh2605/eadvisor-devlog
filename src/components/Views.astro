@@ -1,0 +1,47 @@
+---
+// 결정을 보는 두 가지 방식: 그래프(결정의 흐름) ↔ 카드. 오른쪽 위의 단추로 바꾼다(아래에 다른 것을 더 붙이지 않는다).
+// 단추와 바뀌는 움직임은 서비스 활동 찾기의 보기 전환(진열대 ↔ 달력)과 같다. 바꾸는 일은 src/scripts/roadmap/home.js가 한다.
+import type { Post } from '../lib/posts';
+import Roadmap from './Roadmap.astro';
+import Shelf from './Shelf.astro';
+
+interface Props {
+  posts: Post[];
+  /** 견본 글이 보이고 있는지 */
+  sample: boolean;
+}
+const { posts, sample } = Astro.props;
+const note = sample ? ' 지금은 실제 글을 올리기 전에 자리를 잡아 둔 견본 글이 보이고 있어요.' : '';
+const lead = {
+  graph: `왼쪽에서 오른쪽으로 날짜가 흘러요. 점 하나가 결정 한 편이고, 점을 누르면 그 글이 열려요.${note}`,
+  cards: `분야마다 결정을 날짜 순서대로 모았어요.${note}`,
+};
+---
+
+<section class="views wrap" id="views" aria-label="결정 보기">
+  <div class="tools">
+    <p class="lead" id="viewLead" data-graph={lead.graph} data-cards={lead.cards}>{lead.graph}</p>
+    <div class="seg plain viewSeg" id="viewSeg" role="group" aria-label="보는 방식">
+      <button type="button" data-view="graph" aria-pressed="true" aria-label="그래프로 보기" title="그래프로 보기">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="4.5" cy="12" r="1.5" fill="currentColor" stroke="none"></circle>
+          <path d="M7 12h2.5c3.5 0 3.5-6 7-6H20M9.5 12c3.5 0 3.5 6 7 6H20"></path>
+        </svg>
+      </button>
+      <button type="button" data-view="cards" aria-pressed="false" aria-label="카드로 보기" title="카드로 보기">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="7" height="7" rx="1.5"></rect>
+          <rect x="13" y="4" width="7" height="7" rx="1.5"></rect>
+          <rect x="4" y="13" width="7" height="7" rx="1.5"></rect>
+          <rect x="13" y="13" width="7" height="7" rx="1.5"></rect>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="stageInner" id="vGraph"><Roadmap posts={posts} /></div>
+    <div class="stageInner" id="vCards"><Shelf posts={posts} /></div>
+  </div>
+</section>
+
+<noscript><style>#vGraph, #viewSeg, #viewLead { display: none; }</style></noscript>

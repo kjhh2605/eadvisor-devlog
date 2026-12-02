@@ -1,0 +1,14 @@
+---
+// 첫 화면: 머리(이 페이지가 무엇인지) → 결정 보기(그래프 ↔ 카드)
+import Hero from '../components/Hero.astro';
+import Views from '../components/Views.astro';
+import Base from '../layouts/Base.astro';
+import { loadPosts } from '../lib/posts';
+
+const { posts, sample } = await loadPosts();
+---
+
+<Base sample={sample} home>
+  <Hero posts={posts} />
+  <Views posts={posts} sample={sample} />
+</Base>
