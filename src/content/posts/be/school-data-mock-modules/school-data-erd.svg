@@ -1,0 +1,1257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2884 2732" width="2884" height="2732" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<rect width="2884" height="2732" fill="#fff"/>
+<text x="30" y="30" font-size="17" font-weight="700" fill="#0f172a" font-family="system-ui, sans-serif">e-Class + 종합정보시스템 통합 ERD</text>
+<text x="30" y="48" font-size="11" fill="#64748b" font-family="system-ui, sans-serif">테이블 41개 · 관계 53개 · 3정규형 · 같은 부모에서 나온 선은 ● 분기점에서 갈라진다 (선 색 = 부모 테이블 색)</text>
+<rect x="30" y="64" width="12" height="12" rx="2" fill="#475569"/><text x="47" y="74" font-size="11" fill="#334155" font-family="system-ui, sans-serif">공통 (학생·학기·학과·교수)</text>
+<rect x="212" y="64" width="12" height="12" rx="2" fill="#2563eb"/><text x="229" y="74" font-size="11" fill="#334155" font-family="system-ui, sans-serif">SIS 교육과정·개설강좌</text>
+<rect x="365.5" y="64" width="12" height="12" rx="2" fill="#059669"/><text x="382.5" y="74" font-size="11" fill="#334155" font-family="system-ui, sans-serif">SIS 수강·성적</text>
+<rect x="481" y="64" width="12" height="12" rx="2" fill="#7c3aed"/><text x="498" y="74" font-size="11" fill="#334155" font-family="system-ui, sans-serif">SIS 졸업</text>
+<rect x="568" y="64" width="12" height="12" rx="2" fill="#be123c"/><text x="585" y="74" font-size="11" fill="#334155" font-family="system-ui, sans-serif">e-Class 강의실</text>
+<path d="M722.5 70H756.5" stroke="#334155" stroke-width="1.4"/>
+<g stroke="#334155" stroke-width="1.4" fill="none"><path d="M749.5 64V76"/><path d="M744.5 64V76"/></g>
+<text x="762.5" y="74" font-size="11" fill="#334155" font-family="system-ui, sans-serif">정확히 1</text>
+<path d="M824.5 70H858.5" stroke="#334155" stroke-width="1.4"/>
+<g stroke="#334155" stroke-width="1.4" fill="none"><path d="M851.5 64V76"/><circle cx="842.5" cy="70" r="4" fill="#fff"/></g>
+<text x="864.5" y="74" font-size="11" fill="#334155" font-family="system-ui, sans-serif">0 또는 1</text>
+<path d="M936.5 70H970.5" stroke="#334155" stroke-width="1.4"/>
+<g stroke="#334155" stroke-width="1.4" fill="none"><path d="M958.5 70L970.5 64M958.5 70L970.5 76"/><circle cx="953.5" cy="70" r="4" fill="#fff"/></g>
+<text x="976.5" y="74" font-size="11" fill="#334155" font-family="system-ui, sans-serif">0개 이상</text>
+<text x="1048.5" y="74" font-size="11" fill="#334155" font-family="system-ui, sans-serif">PK 기본키 · FK 외래키 · UK 유일키(같은 테이블의 UK는 묶음) · 타입 뒤 ? 는 NULL 허용</text>
+<g transform="translate(0 96)">
+<g class="edge" data-from="department" data-to="professor">
+<path d="M221 1212L268 1212L268 1136L327 1136" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>professor.department_id → department</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M228 1206V1218"/><circle cx="237" cy="1212" r="4" fill="#fff"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M315 1136L327 1130M315 1136L327 1142"/><circle cx="310" cy="1136" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="department" data-to="student">
+<path d="M221 1245L255 1245L255 2567L643 2567L643 2085L718 2085" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>student.department_id → department</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M228 1239V1251"/><path d="M233 1239V1251"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M706 2085L718 2079M706 2085L718 2091"/><circle cx="701" cy="2085" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="professor" data-to="student">
+<path d="M571 1136L643 1136L643 1984L718 1984" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>student.advisor_id → professor</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M578 1130V1142"/><circle cx="587" cy="1136" r="4" fill="#fff"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M706 1984L718 1978M706 1984L718 1990"/><circle cx="701" cy="1984" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="term" data-to="student">
+<path d="M596 257L656 257L656 1934L718 1934" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>student.academic_term_id → term</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M603 251V263"/><path d="M608 251V263"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M706 1934L718 1928M706 1934L718 1940"/><circle cx="701" cy="1934" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="student" data-to="access_token">
+<path d="M596 2496L630 2496L630 2035L718 2035" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>access_token.student_id → student</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M711 2029V2041"/><path d="M706 2029V2041"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M608 2496L596 2490M608 2496L596 2502"/><circle cx="613" cy="2496" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="student" data-to="student_major">
+<path d="M956 2010L1063 2010L1063 2527L1123 2527" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>student_major.student_id → student</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M963 2004V2016"/><path d="M968 2004V2016"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M1111 2527L1123 2521M1111 2527L1123 2533"/><circle cx="1106" cy="2527" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="department" data-to="student_major">
+<path d="M221 1245L255 1245L255 2567L1123 2567" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>student_major.department_id → department</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M228 1239V1251"/><path d="M233 1239V1251"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M1111 2567L1123 2561M1111 2567L1123 2573"/><circle cx="1106" cy="2567" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="student" data-to="academic_history">
+<path d="M596 1793L630 1793L630 2035L718 2035" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>academic_history.student_id → student</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M711 2029V2041"/><path d="M706 2029V2041"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M608 1793L596 1787M608 1793L596 1799"/><circle cx="613" cy="1793" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="term" data-to="curriculum_course">
+<path d="M596 257L656 257L656 786L703 786" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>curriculum_course.term_id → term</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M603 251V263"/><path d="M608 251V263"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M691 786L703 780M691 786L703 792"/><circle cx="686" cy="786" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="department" data-to="curriculum_course">
+<path d="M221 1245L255 1245L255 868L703 868" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>curriculum_course.department_id → department</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M228 1239V1251"/><path d="M233 1239V1251"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M691 868L703 862M691 868L703 874"/><circle cx="686" cy="868" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="subject" data-to="curriculum_course">
+<path d="M596 95L669 95L669 704L703 704" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linejoin="round"><title>curriculum_course.subject_code → subject</title></path>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M603 89V101"/><path d="M608 89V101"/></g>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M691 704L703 698M691 704L703 710"/><circle cx="686" cy="704" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="term" data-to="offering">
+<path d="M596 257L656 257L656 1114L704.7 1114" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>offering.term_id → term</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M603 251V263"/><path d="M608 251V263"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M692.7 1114L704.7 1108M692.7 1114L704.7 1120"/><circle cx="687.7" cy="1114" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="department" data-to="offering">
+<path d="M221 1245L704.7 1245" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>offering.department_id → department</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M228 1239V1251"/><path d="M233 1239V1251"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M692.7 1245L704.7 1239M692.7 1245L704.7 1251"/><circle cx="687.7" cy="1245" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="subject" data-to="offering">
+<path d="M596 95L669 95L669 1048L704.7 1048" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linejoin="round"><title>offering.subject_code → subject</title></path>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M603 89V101"/><path d="M608 89V101"/></g>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M692.7 1048L704.7 1042M692.7 1048L704.7 1054"/><circle cx="687.7" cy="1048" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="professor" data-to="offering">
+<path d="M571 1136L643 1136L643 1179L704.7 1179" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>offering.professor_id → professor</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M578 1130V1142"/><circle cx="587" cy="1136" r="4" fill="#fff"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M692.7 1179L704.7 1173M692.7 1179L704.7 1185"/><circle cx="687.7" cy="1179" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="offering" data-to="class_session">
+<path d="M1012.7 1201L1089 1201L1089 1400L1123 1400" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linejoin="round"><title>class_session.offering_id → offering</title></path>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1019.7 1195V1207"/><path d="M1024.7 1195V1207"/></g>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1111 1400L1123 1394M1111 1400L1123 1406"/><circle cx="1106" cy="1400" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="offering" data-to="seat_status">
+<path d="M1012.7 1201L1089 1201L1089 1163L1123 1163" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linejoin="round"><title>seat_status.offering_id → offering</title></path>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1019.7 1195V1207"/><path d="M1024.7 1195V1207"/></g>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1116 1157V1169"/><circle cx="1107" cy="1163" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="offering" data-to="syllabus">
+<path d="M1012.7 1201L1089 1201L1089 882L1137.3 882" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linejoin="round"><title>syllabus.offering_id → offering</title></path>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1019.7 1195V1207"/><path d="M1024.7 1195V1207"/></g>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1130.3 876V888"/><circle cx="1121.3" cy="882" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="syllabus" data-to="syllabus_competency">
+<path d="M1016 358L1050 358L1050 760L1137.3 760" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linejoin="round"><title>syllabus_competency.offering_id → syllabus</title></path>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1130.3 754V766"/><path d="M1125.3 754V766"/></g>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1028 358L1016 352M1028 358L1016 364"/><circle cx="1033" cy="358" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="syllabus" data-to="syllabus_teaching_method">
+<path d="M1413.3 821L1489 821L1489 764L1523 764" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linejoin="round"><title>syllabus_teaching_method.offering_id → syllabus</title></path>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1420.3 815V827"/><path d="M1425.3 815V827"/></g>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1511 764L1523 758M1511 764L1523 770"/><circle cx="1506" cy="764" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="syllabus" data-to="syllabus_characteristic">
+<path d="M1413.3 821L1489 821L1489 906L1523 906" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linejoin="round"><title>syllabus_characteristic.offering_id → syllabus</title></path>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1420.3 815V827"/><path d="M1425.3 815V827"/></g>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1511 906L1523 900M1511 906L1523 912"/><circle cx="1506" cy="906" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="syllabus" data-to="syllabus_assessment_method">
+<path d="M1413.3 821L1489 821L1489 1068L1523 1068" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linejoin="round"><title>syllabus_assessment_method.offering_id → syllabus</title></path>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1420.3 815V827"/><path d="M1425.3 815V827"/></g>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1511 1068L1523 1062M1511 1068L1523 1074"/><circle cx="1506" cy="1068" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="syllabus" data-to="syllabus_assessment_weight">
+<path d="M1016 529L1050 529L1050 760L1137.3 760" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linejoin="round"><title>syllabus_assessment_weight.offering_id → syllabus</title></path>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1130.3 754V766"/><path d="M1125.3 754V766"/></g>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1028 529L1016 523M1028 529L1016 535"/><circle cx="1033" cy="529" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="syllabus" data-to="syllabus_week">
+<path d="M1413.3 821L1489 821L1489 1239L1523 1239" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linejoin="round"><title>syllabus_week.offering_id → syllabus</title></path>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1420.3 815V827"/><path d="M1425.3 815V827"/></g>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1511 1239L1523 1233M1511 1239L1523 1245"/><circle cx="1506" cy="1239" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="student" data-to="enrollment">
+<path d="M956 2010L1063 2010L1063 1627L1143.7 1627" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>enrollment.student_id → student</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M963 2004V2016"/><path d="M968 2004V2016"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M1131.7 1627L1143.7 1621M1131.7 1627L1143.7 1633"/><circle cx="1126.7" cy="1627" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="offering" data-to="enrollment">
+<path d="M1012.7 1201L1089 1201L1089 1575L1143.7 1575" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linejoin="round"><title>enrollment.offering_id → offering</title></path>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1019.7 1195V1207"/><path d="M1024.7 1195V1207"/></g>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1131.7 1575L1143.7 1569M1131.7 1575L1143.7 1581"/><circle cx="1126.7" cy="1575" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="enrollment" data-to="enrollment_retake">
+<path d="M1400.7 1601L1523 1601" fill="none" stroke="#059669" stroke-width="1.4" stroke-linejoin="round"><title>enrollment_retake.enrollment_id → enrollment</title></path>
+<g stroke="#059669" stroke-width="1.4" fill="none"><path d="M1407.7 1595V1607"/><path d="M1412.7 1595V1607"/></g>
+<g stroke="#059669" stroke-width="1.4" fill="none"><path d="M1511 1601L1523 1595M1511 1601L1523 1607"/><circle cx="1506" cy="1601" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="student" data-to="student_term">
+<path d="M956 2010L1063 2010L1063 274L1137.3 274" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>student_term.student_id → student</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M963 2004V2016"/><path d="M968 2004V2016"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M1125.3 274L1137.3 268M1125.3 274L1137.3 280"/><circle cx="1120.3" cy="274" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="term" data-to="student_term">
+<path d="M596 257L1076 257L1076 209L1137.3 209" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>student_term.term_id → term</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M603 251V263"/><path d="M608 251V263"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M1125.3 209L1137.3 203M1125.3 209L1137.3 215"/><circle cx="1120.3" cy="209" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="student_term" data-to="student_term_category_credit">
+<path d="M1413.3 241L1476 241L1476 317L1523 317" fill="none" stroke="#059669" stroke-width="1.4" stroke-linejoin="round"><title>student_term_category_credit.student_id, term_id → student_term</title></path>
+<g stroke="#059669" stroke-width="1.4" fill="none"><path d="M1420.3 235V247"/><path d="M1425.3 235V247"/></g>
+<g stroke="#059669" stroke-width="1.4" fill="none"><path d="M1511 317L1523 311M1511 317L1523 323"/><circle cx="1506" cy="317" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="student" data-to="student_credit_summary">
+<path d="M956 2010L1063 2010L1063 1801L1123 1801" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>student_credit_summary.student_id → student</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M963 2004V2016"/><path d="M968 2004V2016"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M1116 1795V1807"/><circle cx="1107" cy="1801" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="student_term" data-to="transcript_grade">
+<path d="M1413.3 241L1476 241L1476 160L1523 160" fill="none" stroke="#059669" stroke-width="1.4" stroke-linejoin="round"><title>transcript_grade.student_id, term_id → student_term</title></path>
+<g stroke="#059669" stroke-width="1.4" fill="none"><path d="M1420.3 235V247"/><path d="M1425.3 235V247"/></g>
+<g stroke="#059669" stroke-width="1.4" fill="none"><path d="M1511 160L1523 154M1511 160L1523 166"/><circle cx="1506" cy="160" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="subject" data-to="transcript_grade">
+<path d="M596 95L1523 95" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linejoin="round"><title>transcript_grade.subject_code → subject</title></path>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M603 89V101"/><path d="M608 89V101"/></g>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1511 95L1523 89M1511 95L1523 101"/><circle cx="1506" cy="95" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="student" data-to="graduation_audit">
+<path d="M596 2258L630 2258L630 2035L718 2035" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>graduation_audit.student_id → student</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M711 2029V2041"/><path d="M706 2029V2041"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M603 2252V2264"/><circle cx="612" cy="2258" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="student" data-to="requirement_display_field">
+<path d="M956 2010L1123 2010" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>requirement_display_field.student_id → student</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M963 2004V2016"/><path d="M968 2004V2016"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M1111 2010L1123 2004M1111 2010L1123 2016"/><circle cx="1106" cy="2010" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="student" data-to="liberal_arts_credit">
+<path d="M596 1992L630 1992L630 2035L718 2035" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>liberal_arts_credit.student_id → student</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M711 2029V2041"/><path d="M706 2029V2041"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M608 1992L596 1986M608 1992L596 1998"/><circle cx="613" cy="1992" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="student" data-to="major_credit">
+<path d="M956 2010L1063 2010L1063 2258L1123 2258" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>major_credit.student_id → student</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M963 2004V2016"/><path d="M968 2004V2016"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M1111 2258L1123 2252M1111 2258L1123 2264"/><circle cx="1106" cy="2258" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="department" data-to="graduation_requirement">
+<path d="M221 1245L255 1245L255 1337L302 1337" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>graduation_requirement.department_id → department</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M228 1239V1251"/><path d="M233 1239V1251"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M290 1337L302 1331M290 1337L302 1343"/><circle cx="285" cy="1337" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="student" data-to="graduation_record">
+<path d="M596 1555L630 1555L630 2035L718 2035" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>graduation_record.student_id → student</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M711 2029V2041"/><path d="M706 2029V2041"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M603 1549V1561"/><circle cx="612" cy="1555" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="term" data-to="course">
+<path d="M596 257L1076 257L1076 449L1148 449" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>course.term_id → term</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M603 251V263"/><path d="M608 251V263"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M1136 449L1148 443M1136 449L1148 455"/><circle cx="1131" cy="449" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="offering" data-to="course">
+<path d="M1012.7 1092L1076 1092L1076 527L1148 527" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linejoin="round"><title>course.offering_id → offering</title></path>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1019.7 1086V1098"/><circle cx="1028.7" cy="1092" r="4" fill="#fff"/></g>
+<g stroke="#2563eb" stroke-width="1.4" fill="none"><path d="M1141 521V533"/><circle cx="1132" cy="527" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="course" data-to="course_member">
+<path d="M1392 488L1476 488L1476 1436L1578.3 1436" fill="none" stroke="#be123c" stroke-width="1.4" stroke-linejoin="round"><title>course_member.course_id → course</title></path>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M1399 482V494"/><path d="M1404 482V494"/></g>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M1566.3 1436L1578.3 1430M1566.3 1436L1578.3 1442"/><circle cx="1561.3" cy="1436" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="student" data-to="course_member">
+<path d="M956 2010L1063 2010L1063 1500L1476 1500L1476 1463L1578.3 1463" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>course_member.student_id → student</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M963 2004V2016"/><path d="M968 2004V2016"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M1566.3 1463L1578.3 1457M1566.3 1463L1578.3 1469"/><circle cx="1561.3" cy="1463" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="course" data-to="course_week">
+<path d="M1392 488L1608 488" fill="none" stroke="#be123c" stroke-width="1.4" stroke-linejoin="round"><title>course_week.course_id → course</title></path>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M1399 482V494"/><path d="M1404 482V494"/></g>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M1596 488L1608 482M1596 488L1608 494"/><circle cx="1591" cy="488" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="course_week" data-to="activity">
+<path d="M1800 488L1932 488L1932 1220L1989 1220" fill="none" stroke="#be123c" stroke-width="1.4" stroke-linejoin="round"><title>activity.week_id → course_week</title></path>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M1807 482V494"/><path d="M1812 482V494"/></g>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M1977 1220L1989 1214M1977 1220L1989 1226"/><circle cx="1972" cy="1220" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="activity_type" data-to="activity">
+<path d="M1885 640L1919 640L1919 1279L1989 1279" fill="none" stroke="#be123c" stroke-width="1.4" stroke-linejoin="round"><title>activity.type_code → activity_type</title></path>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M1892 634V646"/><path d="M1897 634V646"/></g>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M1977 1279L1989 1273M1977 1279L1989 1285"/><circle cx="1972" cy="1279" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="activity" data-to="vod">
+<path d="M2214 1250L2307 1250L2307 2038L2341 2038" fill="none" stroke="#be123c" stroke-width="1.4" stroke-linejoin="round"><title>vod.activity_id → activity</title></path>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M2221 1244V1256"/><path d="M2226 1244V1256"/></g>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M2334 2032V2044"/><circle cx="2325" cy="2038" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="activity" data-to="assignment">
+<path d="M2214 1250L2347.5 1250" fill="none" stroke="#be123c" stroke-width="1.4" stroke-linejoin="round"><title>assignment.activity_id → activity</title></path>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M2221 1244V1256"/><path d="M2226 1244V1256"/></g>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M2340.5 1244V1256"/><circle cx="2331.5" cy="1250" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="assignment" data-to="submission">
+<path d="M2553.5 1250L2594 1250L2594 1876L2630 1876" fill="none" stroke="#be123c" stroke-width="1.4" stroke-linejoin="round"><title>submission.assignment_id → assignment</title></path>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M2560.5 1244V1256"/><path d="M2565.5 1244V1256"/></g>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M2618 1876L2630 1870M2618 1876L2630 1882"/><circle cx="2613" cy="1876" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="student" data-to="submission">
+<path d="M956 2010L1063 2010L1063 2119L2294 2119L2294 1935L2630 1935" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>submission.student_id → student</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M963 2004V2016"/><path d="M968 2004V2016"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M2618 1935L2630 1929M2618 1935L2630 1941"/><circle cx="2613" cy="1935" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="vod" data-to="vod_progress">
+<path d="M2560 2038L2594 2038L2594 2073L2630 2073" fill="none" stroke="#be123c" stroke-width="1.4" stroke-linejoin="round"><title>vod_progress.vod_id → vod</title></path>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M2567 2032V2044"/><path d="M2572 2032V2044"/></g>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M2618 2073L2630 2067M2618 2073L2630 2079"/><circle cx="2613" cy="2073" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="student" data-to="vod_progress">
+<path d="M956 2010L1063 2010L1063 2119L2630 2119" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"><title>vod_progress.student_id → student</title></path>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M963 2004V2016"/><path d="M968 2004V2016"/></g>
+<g stroke="#475569" stroke-width="1.4" fill="none"><path d="M2618 2119L2630 2113M2618 2119L2630 2125"/><circle cx="2613" cy="2119" r="4" fill="#fff"/></g>
+</g>
+<g class="edge" data-from="course_member" data-to="offline_attendance">
+<path d="M1774.3 1449L1966 1449" fill="none" stroke="#be123c" stroke-width="1.4" stroke-linejoin="round"><title>offline_attendance.course_id, student_id → course_member</title></path>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M1781.3 1443V1455"/><path d="M1786.3 1443V1455"/></g>
+<g stroke="#be123c" stroke-width="1.4" fill="none"><path d="M1954 1449L1966 1443M1954 1449L1966 1455"/><circle cx="1949" cy="1449" r="4" fill="#fff"/></g>
+</g>
+<circle class="junction" data-from="department" cx="255" cy="1245" r="3" fill="#475569"/>
+<circle class="junction" data-from="department" cx="643" cy="2567" r="3" fill="#475569"/>
+<circle class="junction" data-from="term" cx="656" cy="257" r="3" fill="#475569"/>
+<circle class="junction" data-from="student" cx="1063" cy="2010" r="3" fill="#475569"/>
+<circle class="junction" data-from="student" cx="630" cy="1793" r="3" fill="#475569"/>
+<circle class="junction" data-from="term" cx="656" cy="786" r="3" fill="#475569"/>
+<circle class="junction" data-from="subject" cx="669" cy="95" r="3" fill="#2563eb"/>
+<circle class="junction" data-from="subject" cx="669" cy="704" r="3" fill="#2563eb"/>
+<circle class="junction" data-from="term" cx="656" cy="1114" r="3" fill="#475569"/>
+<circle class="junction" data-from="professor" cx="643" cy="1179" r="3" fill="#475569"/>
+<circle class="junction" data-from="offering" cx="1089" cy="1201" r="3" fill="#2563eb"/>
+<circle class="junction" data-from="offering" cx="1089" cy="1400" r="3" fill="#2563eb"/>
+<circle class="junction" data-from="offering" cx="1089" cy="1163" r="3" fill="#2563eb"/>
+<circle class="junction" data-from="syllabus" cx="1489" cy="821" r="3" fill="#2563eb"/>
+<circle class="junction" data-from="syllabus" cx="1489" cy="906" r="3" fill="#2563eb"/>
+<circle class="junction" data-from="syllabus" cx="1489" cy="1068" r="3" fill="#2563eb"/>
+<circle class="junction" data-from="syllabus" cx="1050" cy="529" r="3" fill="#2563eb"/>
+<circle class="junction" data-from="student" cx="1063" cy="1627" r="3" fill="#475569"/>
+<circle class="junction" data-from="term" cx="1076" cy="257" r="3" fill="#475569"/>
+<circle class="junction" data-from="student_term" cx="1476" cy="241" r="3" fill="#059669"/>
+<circle class="junction" data-from="student" cx="1063" cy="1801" r="3" fill="#475569"/>
+<circle class="junction" data-from="student" cx="630" cy="2258" r="3" fill="#475569"/>
+<circle class="junction" data-from="student" cx="630" cy="1992" r="3" fill="#475569"/>
+<circle class="junction" data-from="student" cx="1063" cy="2258" r="3" fill="#475569"/>
+<circle class="junction" data-from="department" cx="255" cy="1337" r="3" fill="#475569"/>
+<circle class="junction" data-from="student" cx="630" cy="2035" r="3" fill="#475569"/>
+<circle class="junction" data-from="course" cx="1476" cy="488" r="3" fill="#be123c"/>
+<circle class="junction" data-from="student" cx="1063" cy="1500" r="3" fill="#475569"/>
+<circle class="junction" data-from="activity" cx="2307" cy="1250" r="3" fill="#be123c"/>
+<circle class="junction" data-from="student" cx="1063" cy="2119" r="3" fill="#475569"/>
+<circle class="junction" data-from="student" cx="2294" cy="2119" r="3" fill="#475569"/>
+<g class="table" data-name="department" transform="translate(30 1179)">
+<rect width="190" height="99" rx="5" fill="#fff" stroke="#475569" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H185a5 5 0 0 1 5 5V36Z" fill="#475569"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">department</text>
+<text x="182" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">학과·트랙</text>
+<path d="M0 58H190" stroke="#475569" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="182" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#64748b">UK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">code</text>
+<text x="182" y="71" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)?</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">name</text>
+<text x="182" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(100)</text>
+</g>
+<g class="table" data-name="professor" transform="translate(328 1048)">
+<rect width="242" height="175" rx="5" fill="#fff" stroke="#475569" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H237a5 5 0 0 1 5 5V36Z" fill="#475569"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">professor</text>
+<text x="234" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">교수</text>
+<path d="M0 58H242" stroke="#475569" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="234" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">department_id</text>
+<text x="234" y="71" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT?</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">name</text>
+<text x="234" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">email</text>
+<text x="234" y="109" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(120)?</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">phone</text>
+<text x="234" y="128" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(30)?</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">office_location</text>
+<text x="234" y="147" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(100)?</text>
+<text x="42" y="166" font-size="10.5" fill="#0f172a">office_hours</text>
+<text x="234" y="166" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(200)?</text>
+</g>
+<g class="table" data-name="term" transform="translate(346 188)">
+<rect width="249" height="137" rx="5" fill="#fff" stroke="#475569" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H244a5 5 0 0 1 5 5V36Z" fill="#475569"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">term</text>
+<text x="241" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">학기</text>
+<path d="M0 58H249" stroke="#475569" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="241" y="52" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#64748b">UK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">academic_year</text>
+<text x="241" y="71" font-size="9.5" fill="#64748b" text-anchor="end">SMALLINT</text>
+<text x="8" y="90" font-size="8.5" font-weight="700" fill="#64748b">UK</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">semester_code</text>
+<text x="241" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(10)</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">label</text>
+<text x="241" y="109" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(40)</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">is_registration_target</text>
+<text x="241" y="128" font-size="9.5" fill="#64748b" text-anchor="end">BOOLEAN</text>
+</g>
+<g class="table" data-name="student" transform="translate(719 1884)">
+<rect width="236" height="251" rx="5" fill="#fff" stroke="#475569" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H231a5 5 0 0 1 5 5V36Z" fill="#475569"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">student</text>
+<text x="228" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">학생</text>
+<path d="M0 58H236" stroke="#475569" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="228" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#64748b">UK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">student_no</text>
+<text x="228" y="71" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)</text>
+<text x="8" y="90" font-size="8.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">department_id</text>
+<text x="228" y="90" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="109" font-size="8.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">advisor_id</text>
+<text x="228" y="109" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT?</text>
+<text x="8" y="128" font-size="8.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">academic_term_id</text>
+<text x="228" y="128" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">name</text>
+<text x="228" y="147" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)</text>
+<text x="42" y="166" font-size="10.5" fill="#0f172a">password_hash</text>
+<text x="228" y="166" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(100)</text>
+<text x="42" y="185" font-size="10.5" fill="#0f172a">grade_year</text>
+<text x="228" y="185" font-size="9.5" fill="#64748b" text-anchor="end">TINYINT?</text>
+<text x="42" y="204" font-size="10.5" fill="#0f172a">status</text>
+<text x="228" y="204" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)</text>
+<text x="42" y="223" font-size="10.5" fill="#0f172a">admission_date</text>
+<text x="228" y="223" font-size="9.5" fill="#64748b" text-anchor="end">DATE?</text>
+<text x="42" y="242" font-size="10.5" fill="#0f172a">admission_type</text>
+<text x="228" y="242" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+</g>
+<g class="table" data-name="access_token" transform="translate(384 2446)">
+<rect width="211" height="99" rx="5" fill="#fff" stroke="#475569" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H206a5 5 0 0 1 5 5V36Z" fill="#475569"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">access_token</text>
+<text x="203" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">서비스별 토큰</text>
+<path d="M0 58H211" stroke="#475569" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">token</text>
+<text x="203" y="52" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(80)</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK UK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">student_id</text>
+<text x="203" y="71" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="90" font-size="8.5" font-weight="700" fill="#64748b">UK</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">service</text>
+<text x="203" y="90" font-size="9.5" fill="#64748b" text-anchor="end">ENUM(ECLASS,SIS)</text>
+</g>
+<g class="table" data-name="student_major" transform="translate(1124 2488)">
+<rect width="198" height="118" rx="5" fill="#fff" stroke="#475569" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H193a5 5 0 0 1 5 5V36Z" fill="#475569"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">student_major</text>
+<text x="190" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">학생 전공</text>
+<path d="M0 58H198" stroke="#475569" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="190" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">student_id</text>
+<text x="190" y="71" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="90" font-size="8.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">department_id</text>
+<text x="190" y="90" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">type_label</text>
+<text x="190" y="109" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(30)</text>
+</g>
+<g class="table" data-name="academic_history" transform="translate(353 1705)">
+<rect width="242" height="175" rx="5" fill="#fff" stroke="#475569" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H237a5 5 0 0 1 5 5V36Z" fill="#475569"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">academic_history</text>
+<text x="234" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">학적변동</text>
+<path d="M0 58H242" stroke="#475569" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="234" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">student_id</text>
+<text x="234" y="71" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">sequence</text>
+<text x="234" y="90" font-size="9.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">description</text>
+<text x="234" y="109" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(200)</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">ordinary_leave_semesters</text>
+<text x="234" y="128" font-size="9.5" fill="#64748b" text-anchor="end">INT?</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">started_on</text>
+<text x="234" y="147" font-size="9.5" fill="#64748b" text-anchor="end">DATE?</text>
+<text x="42" y="166" font-size="10.5" fill="#0f172a">ended_on</text>
+<text x="234" y="166" font-size="9.5" fill="#64748b" text-anchor="end">DATE?</text>
+</g>
+<g class="table" data-name="subject" transform="translate(372 36)">
+<rect width="223" height="118" rx="5" fill="#fff" stroke="#2563eb" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H218a5 5 0 0 1 5 5V36Z" fill="#2563eb"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">subject</text>
+<text x="215" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">교과목</text>
+<path d="M0 58H223" stroke="#2563eb" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">code</text>
+<text x="215" y="52" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">name</text>
+<text x="215" y="71" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(100)</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">english_name</text>
+<text x="215" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(150)?</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">description</text>
+<text x="215" y="109" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+</g>
+<g class="table" data-name="curriculum_course" transform="translate(704 622)">
+<rect width="274" height="327" rx="5" fill="#fff" stroke="#2563eb" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H269a5 5 0 0 1 5 5V36Z" fill="#2563eb"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">curriculum_course</text>
+<text x="266" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">교육과정 편성</text>
+<path d="M0 58H274" stroke="#2563eb" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="266" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK UK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">term_id</text>
+<text x="266" y="71" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)</text>
+<text x="8" y="90" font-size="8.5" font-weight="700" fill="#1d4ed8">FK UK</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">department_id</text>
+<text x="266" y="90" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="109" font-size="8.5" font-weight="700" fill="#1d4ed8">FK UK</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">subject_code</text>
+<text x="266" y="109" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">recommended_year</text>
+<text x="266" y="128" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(10)?</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">category</text>
+<text x="266" y="147" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(30)?</text>
+<text x="42" y="166" font-size="10.5" fill="#0f172a">credits</text>
+<text x="266" y="166" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(3,1)?</text>
+<text x="42" y="185" font-size="10.5" fill="#0f172a">teaching_type</text>
+<text x="266" y="185" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(30)?</text>
+<text x="42" y="204" font-size="10.5" fill="#0f172a">theory_hours</text>
+<text x="266" y="204" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(3,1)?</text>
+<text x="42" y="223" font-size="10.5" fill="#0f172a">practice_hours</text>
+<text x="266" y="223" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(3,1)?</text>
+<text x="42" y="242" font-size="10.5" fill="#0f172a">teacher_training_text</text>
+<text x="266" y="242" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="261" font-size="10.5" fill="#0f172a">capstone_text</text>
+<text x="266" y="261" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="280" font-size="10.5" fill="#0f172a">operation_text</text>
+<text x="266" y="280" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="299" font-size="10.5" fill="#0f172a">course_type_text</text>
+<text x="266" y="299" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="318" font-size="10.5" fill="#0f172a">organization_text</text>
+<text x="266" y="318" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+</g>
+<g class="table" data-name="offering" transform="translate(705.7 983)">
+<rect width="306" height="327" rx="5" fill="#fff" stroke="#2563eb" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H301a5 5 0 0 1 5 5V36Z" fill="#2563eb"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">offering</text>
+<text x="298" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">개설강좌(분반)</text>
+<path d="M0 58H306" stroke="#2563eb" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="298" y="52" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(60)</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK UK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">term_id</text>
+<text x="298" y="71" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)</text>
+<text x="8" y="90" font-size="8.5" font-weight="700" fill="#1d4ed8">FK UK</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">subject_code</text>
+<text x="298" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)</text>
+<text x="8" y="109" font-size="8.5" font-weight="700" fill="#64748b">UK</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">section</text>
+<text x="298" y="109" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(10)</text>
+<text x="8" y="128" font-size="8.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">department_id</text>
+<text x="298" y="128" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="147" font-size="8.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">professor_id</text>
+<text x="298" y="147" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT?</text>
+<text x="42" y="166" font-size="10.5" fill="#0f172a">category</text>
+<text x="298" y="166" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(30)?</text>
+<text x="42" y="185" font-size="10.5" fill="#0f172a">credits</text>
+<text x="298" y="185" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(3,1)?</text>
+<text x="42" y="204" font-size="10.5" fill="#0f172a">day_night_text</text>
+<text x="298" y="204" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)?</text>
+<text x="42" y="223" font-size="10.5" fill="#0f172a">cross_day_night_text</text>
+<text x="298" y="223" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)?</text>
+<text x="42" y="242" font-size="10.5" fill="#0f172a">recommended_year</text>
+<text x="298" y="242" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(10)?</text>
+<text x="42" y="261" font-size="10.5" fill="#0f172a">year_restriction_text</text>
+<text x="298" y="261" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="280" font-size="10.5" fill="#0f172a">schedule_text</text>
+<text x="298" y="280" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(200)?</text>
+<text x="42" y="299" font-size="10.5" fill="#0f172a">notes</text>
+<text x="298" y="299" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+<text x="42" y="318" font-size="10.5" fill="#0f172a">external_restriction_text</text>
+<text x="298" y="318" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(100)?</text>
+</g>
+<g class="table" data-name="class_session" transform="translate(1124 1322)">
+<rect width="229" height="156" rx="5" fill="#fff" stroke="#2563eb" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H224a5 5 0 0 1 5 5V36Z" fill="#2563eb"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">class_session</text>
+<text x="221" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">수업 시간·강의실</text>
+<path d="M0 58H229" stroke="#2563eb" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="221" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">offering_id</text>
+<text x="221" y="71" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(60)</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">day_of_week</text>
+<text x="221" y="90" font-size="9.5" fill="#64748b" text-anchor="end">TINYINT</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">start_time</text>
+<text x="221" y="109" font-size="9.5" fill="#64748b" text-anchor="end">TIME</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">end_time</text>
+<text x="221" y="128" font-size="9.5" fill="#64748b" text-anchor="end">TIME</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">room</text>
+<text x="221" y="147" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+</g>
+<g class="table" data-name="seat_status" transform="translate(1124 1037)">
+<rect width="204" height="251" rx="5" fill="#fff" stroke="#2563eb" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H199a5 5 0 0 1 5 5V36Z" fill="#2563eb"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">seat_status</text>
+<text x="196" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">잔여인원</text>
+<path d="M0 58H204" stroke="#2563eb" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">offering_id</text>
+<text x="196" y="52" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(60)</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">as_of</text>
+<text x="196" y="71" font-size="9.5" fill="#64748b" text-anchor="end">DATETIME</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">other_dept_year1</text>
+<text x="196" y="90" font-size="9.5" fill="#64748b" text-anchor="end">INT?</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">other_dept_year2</text>
+<text x="196" y="109" font-size="9.5" fill="#64748b" text-anchor="end">INT?</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">other_dept_year3</text>
+<text x="196" y="128" font-size="9.5" fill="#64748b" text-anchor="end">INT?</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">other_dept_year4</text>
+<text x="196" y="147" font-size="9.5" fill="#64748b" text-anchor="end">INT?</text>
+<text x="42" y="166" font-size="10.5" fill="#0f172a">transfer</text>
+<text x="196" y="166" font-size="9.5" fill="#64748b" text-anchor="end">INT?</text>
+<text x="42" y="185" font-size="10.5" fill="#0f172a">own_dept_year</text>
+<text x="196" y="185" font-size="9.5" fill="#64748b" text-anchor="end">INT?</text>
+<text x="42" y="204" font-size="10.5" fill="#0f172a">total_remaining</text>
+<text x="196" y="204" font-size="9.5" fill="#64748b" text-anchor="end">INT?</text>
+<text x="42" y="223" font-size="10.5" fill="#0f172a">cart_count</text>
+<text x="196" y="223" font-size="9.5" fill="#64748b" text-anchor="end">INT?</text>
+<text x="42" y="242" font-size="10.5" fill="#0f172a">notes</text>
+<text x="196" y="242" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+</g>
+<g class="table" data-name="syllabus" transform="translate(1138.3 638)">
+<rect width="274" height="365" rx="5" fill="#fff" stroke="#2563eb" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H269a5 5 0 0 1 5 5V36Z" fill="#2563eb"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">syllabus</text>
+<text x="266" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">수업계획서</text>
+<path d="M0 58H274" stroke="#2563eb" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">offering_id</text>
+<text x="266" y="52" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(60)</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">credits_category_text</text>
+<text x="266" y="71" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">target_students</text>
+<text x="266" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(100)?</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">overview</text>
+<text x="266" y="109" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">credit_composition</text>
+<text x="266" y="128" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(100)?</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">objectives</text>
+<text x="266" y="147" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+<text x="42" y="166" font-size="10.5" fill="#0f172a">prerequisites</text>
+<text x="266" y="166" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+<text x="42" y="185" font-size="10.5" fill="#0f172a">primary_textbook</text>
+<text x="266" y="185" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+<text x="42" y="204" font-size="10.5" fill="#0f172a">reference_books</text>
+<text x="266" y="204" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+<text x="42" y="223" font-size="10.5" fill="#0f172a">notices</text>
+<text x="266" y="223" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+<text x="42" y="242" font-size="10.5" fill="#0f172a">disability_support</text>
+<text x="266" y="242" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+<text x="42" y="261" font-size="10.5" fill="#0f172a">theory_hours</text>
+<text x="266" y="261" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(3,1)?</text>
+<text x="42" y="280" font-size="10.5" fill="#0f172a">practice_hours</text>
+<text x="266" y="280" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(3,1)?</text>
+<text x="42" y="299" font-size="10.5" fill="#0f172a">is_offline</text>
+<text x="266" y="299" font-size="9.5" fill="#64748b" text-anchor="end">BOOLEAN</text>
+<text x="42" y="318" font-size="10.5" fill="#0f172a">is_recorded</text>
+<text x="266" y="318" font-size="9.5" fill="#64748b" text-anchor="end">BOOLEAN</text>
+<text x="42" y="337" font-size="10.5" fill="#0f172a">is_live</text>
+<text x="266" y="337" font-size="9.5" fill="#64748b" text-anchor="end">BOOLEAN</text>
+<text x="42" y="356" font-size="10.5" fill="#0f172a">is_team_teaching</text>
+<text x="266" y="356" font-size="9.5" fill="#64748b" text-anchor="end">BOOLEAN</text>
+</g>
+<g class="table" data-name="syllabus_competency" transform="translate(777 280)">
+<rect width="238" height="156" rx="5" fill="#fff" stroke="#2563eb" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H233a5 5 0 0 1 5 5V36Z" fill="#2563eb"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">syllabus_competency</text>
+<text x="230" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">계획서 역량</text>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">offering_id</text>
+<text x="230" y="52" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(60)</text>
+<path d="M0 77H238" stroke="#2563eb" stroke-opacity=".3"/>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a" font-weight="700">sequence</text>
+<text x="230" y="71" font-size="9.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">talent_profile</text>
+<text x="230" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">name</text>
+<text x="230" y="109" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">detail</text>
+<text x="230" y="128" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">percentage</text>
+<text x="230" y="147" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(5,2)?</text>
+</g>
+<g class="table" data-name="syllabus_teaching_method" transform="translate(1524 714)">
+<rect width="286" height="99" rx="5" fill="#fff" stroke="#2563eb" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H281a5 5 0 0 1 5 5V36Z" fill="#2563eb"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">syllabus_teaching_method</text>
+<text x="278" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">계획서 교수법</text>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">offering_id</text>
+<text x="278" y="52" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(60)</text>
+<path d="M0 77H286" stroke="#2563eb" stroke-opacity=".3"/>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a" font-weight="700">priority</text>
+<text x="278" y="71" font-size="9.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">method</text>
+<text x="278" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(100)</text>
+</g>
+<g class="table" data-name="syllabus_characteristic" transform="translate(1524 847)">
+<rect width="290" height="118" rx="5" fill="#fff" stroke="#2563eb" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H285a5 5 0 0 1 5 5V36Z" fill="#2563eb"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">syllabus_characteristic</text>
+<text x="282" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">계획서 수업특성</text>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">offering_id</text>
+<text x="282" y="52" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(60)</text>
+<path d="M0 77H290" stroke="#2563eb" stroke-opacity=".3"/>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a" font-weight="700">sequence</text>
+<text x="282" y="71" font-size="9.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">label</text>
+<text x="282" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">value</text>
+<text x="282" y="109" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+</g>
+<g class="table" data-name="syllabus_assessment_method" transform="translate(1524 999)">
+<rect width="312" height="137" rx="5" fill="#fff" stroke="#2563eb" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H307a5 5 0 0 1 5 5V36Z" fill="#2563eb"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">syllabus_assessment_method</text>
+<text x="304" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">계획서 평가방법</text>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">offering_id</text>
+<text x="304" y="52" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(60)</text>
+<path d="M0 77H312" stroke="#2563eb" stroke-opacity=".3"/>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a" font-weight="700">sequence</text>
+<text x="304" y="71" font-size="9.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">achievement_criterion</text>
+<text x="304" y="90" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">method</text>
+<text x="304" y="109" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">notes</text>
+<text x="304" y="128" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+</g>
+<g class="table" data-name="syllabus_assessment_weight" transform="translate(703 470)">
+<rect width="312" height="118" rx="5" fill="#fff" stroke="#2563eb" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H307a5 5 0 0 1 5 5V36Z" fill="#2563eb"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">syllabus_assessment_weight</text>
+<text x="304" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">계획서 평가비율</text>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">offering_id</text>
+<text x="304" y="52" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(60)</text>
+<path d="M0 77H312" stroke="#2563eb" stroke-opacity=".3"/>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a" font-weight="700">sequence</text>
+<text x="304" y="71" font-size="9.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">label</text>
+<text x="304" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">percentage</text>
+<text x="304" y="109" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(5,2)?</text>
+</g>
+<g class="table" data-name="syllabus_week" transform="translate(1524 1170)">
+<rect width="242" height="137" rx="5" fill="#fff" stroke="#2563eb" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H237a5 5 0 0 1 5 5V36Z" fill="#2563eb"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">syllabus_week</text>
+<text x="234" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">계획서 주차</text>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">offering_id</text>
+<text x="234" y="52" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(60)</text>
+<path d="M0 77H242" stroke="#2563eb" stroke-opacity=".3"/>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a" font-weight="700">week_label</text>
+<text x="234" y="71" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(10)</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">makeup_date_text</text>
+<text x="234" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">topic</text>
+<text x="234" y="109" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">method</text>
+<text x="234" y="128" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+</g>
+<g class="table" data-name="enrollment" transform="translate(1144.7 1523)">
+<rect width="255" height="156" rx="5" fill="#fff" stroke="#059669" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H250a5 5 0 0 1 5 5V36Z" fill="#059669"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">enrollment</text>
+<text x="247" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">수강신청</text>
+<path d="M0 58H255" stroke="#059669" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="247" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK UK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">student_id</text>
+<text x="247" y="71" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="90" font-size="8.5" font-weight="700" fill="#1d4ed8">FK UK</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">offering_id</text>
+<text x="247" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(60)</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">selected_track</text>
+<text x="247" y="109" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(100)?</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">current_grade_text</text>
+<text x="247" y="128" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(10)?</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">notes</text>
+<text x="247" y="147" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+</g>
+<g class="table" data-name="enrollment_retake" transform="translate(1524 1523)">
+<rect width="224" height="156" rx="5" fill="#fff" stroke="#059669" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H219a5 5 0 0 1 5 5V36Z" fill="#059669"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">enrollment_retake</text>
+<text x="216" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">재수강 내역</text>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">enrollment_id</text>
+<text x="216" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<path d="M0 77H224" stroke="#059669" stroke-opacity=".3"/>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a" font-weight="700">sequence</text>
+<text x="216" y="71" font-size="9.5" fill="#64748b" text-anchor="end">TINYINT</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">year_text</text>
+<text x="216" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(10)?</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">semester_text</text>
+<text x="216" y="109" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(10)?</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">subject_name</text>
+<text x="216" y="128" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(100)?</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">grade_text</text>
+<text x="216" y="147" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(10)?</text>
+</g>
+<g class="table" data-name="student_term" transform="translate(1138.3 144)">
+<rect width="274" height="194" rx="5" fill="#fff" stroke="#059669" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H269a5 5 0 0 1 5 5V36Z" fill="#059669"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">student_term</text>
+<text x="266" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">학생-학기 요약</text>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">student_id</text>
+<text x="266" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<path d="M0 77H274" stroke="#059669" stroke-opacity=".3"/>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a" font-weight="700">term_id</text>
+<text x="266" y="71" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">requested_credits</text>
+<text x="266" y="90" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(4,1)?</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">earned_credits</text>
+<text x="266" y="109" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(4,1)?</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">grade_point_total</text>
+<text x="266" y="128" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(6,2)?</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">gpa</text>
+<text x="266" y="147" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(3,2)?</text>
+<text x="42" y="166" font-size="10.5" fill="#0f172a">academic_warning_text</text>
+<text x="266" y="166" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="185" font-size="10.5" fill="#0f172a">current_grades_open</text>
+<text x="266" y="185" font-size="9.5" fill="#64748b" text-anchor="end">BOOLEAN</text>
+</g>
+<g class="table" data-name="student_term_category_credit" transform="translate(1524 258)">
+<rect width="361" height="118" rx="5" fill="#fff" stroke="#059669" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H356a5 5 0 0 1 5 5V36Z" fill="#059669"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">student_term_category_credit</text>
+<text x="353" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">학기 이수구분별 학점</text>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">student_id</text>
+<text x="353" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a" font-weight="700">term_id</text>
+<text x="353" y="71" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)</text>
+<path d="M0 96H361" stroke="#059669" stroke-opacity=".3"/>
+<text x="8" y="90" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a" font-weight="700">label</text>
+<text x="353" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(30)</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">credits</text>
+<text x="353" y="109" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(4,1)?</text>
+</g>
+<g class="table" data-name="student_credit_summary" transform="translate(1124 1713)">
+<rect width="318" height="175" rx="5" fill="#fff" stroke="#059669" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H313a5 5 0 0 1 5 5V36Z" fill="#059669"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">student_credit_summary</text>
+<text x="310" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">전체 성적·졸업기준</text>
+<path d="M0 58H318" stroke="#059669" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">student_id</text>
+<text x="310" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">requested_credits</text>
+<text x="310" y="71" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(5,1)?</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">earned_credits</text>
+<text x="310" y="90" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(5,1)?</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">grade_point_total</text>
+<text x="310" y="109" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(7,2)?</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">gpa</text>
+<text x="310" y="128" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(3,2)?</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">required_graduation_credits</text>
+<text x="310" y="147" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(5,1)?</text>
+<text x="42" y="166" font-size="10.5" fill="#0f172a">required_extra_points</text>
+<text x="310" y="166" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(6,1)?</text>
+</g>
+<g class="table" data-name="transcript_grade" transform="translate(1524 30)">
+<rect width="230" height="194" rx="5" fill="#fff" stroke="#059669" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H225a5 5 0 0 1 5 5V36Z" fill="#059669"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">transcript_grade</text>
+<text x="222" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">확정 성적</text>
+<path d="M0 58H230" stroke="#059669" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="222" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK UK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">student_id</text>
+<text x="222" y="71" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="90" font-size="8.5" font-weight="700" fill="#1d4ed8">FK UK</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">term_id</text>
+<text x="222" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)</text>
+<text x="8" y="109" font-size="8.5" font-weight="700" fill="#1d4ed8">FK UK</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">subject_code</text>
+<text x="222" y="109" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">category</text>
+<text x="222" y="128" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(30)?</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">credits</text>
+<text x="222" y="147" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(3,1)?</text>
+<text x="42" y="166" font-size="10.5" fill="#0f172a">grade_text</text>
+<text x="222" y="166" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(10)?</text>
+<text x="42" y="185" font-size="10.5" fill="#0f172a">current_track</text>
+<text x="222" y="185" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(100)?</text>
+</g>
+<g class="table" data-name="graduation_audit" transform="translate(308 2104)">
+<rect width="287" height="308" rx="5" fill="#fff" stroke="#7c3aed" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H282a5 5 0 0 1 5 5V36Z" fill="#7c3aed"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">graduation_audit</text>
+<text x="279" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">졸업사정</text>
+<path d="M0 58H287" stroke="#7c3aed" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">student_id</text>
+<text x="279" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">expected_graduation_date</text>
+<text x="279" y="71" font-size="9.5" fill="#64748b" text-anchor="end">DATE?</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">audited_on</text>
+<text x="279" y="90" font-size="9.5" fill="#64748b" text-anchor="end">DATE?</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">degree_name</text>
+<text x="279" y="109" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">decision_text</text>
+<text x="279" y="128" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">result_text</text>
+<text x="279" y="147" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="166" font-size="10.5" fill="#0f172a">rejection_reason</text>
+<text x="279" y="166" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+<text x="42" y="185" font-size="10.5" fill="#0f172a">earned_credits</text>
+<text x="279" y="185" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(5,1)?</text>
+<text x="42" y="204" font-size="10.5" fill="#0f172a">gpa</text>
+<text x="279" y="204" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(3,2)?</text>
+<text x="42" y="223" font-size="10.5" fill="#0f172a">extracurricular_points</text>
+<text x="279" y="223" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(6,1)?</text>
+<text x="42" y="242" font-size="10.5" fill="#0f172a">requirement_pass_text</text>
+<text x="279" y="242" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="261" font-size="10.5" fill="#0f172a">engineering_accred_text</text>
+<text x="279" y="261" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="280" font-size="10.5" fill="#0f172a">advanced_major_text</text>
+<text x="279" y="280" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="299" font-size="10.5" fill="#0f172a">notes</text>
+<text x="279" y="299" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+</g>
+<g class="table" data-name="requirement_display_field" transform="translate(1124 1922)">
+<rect width="316" height="175" rx="5" fill="#fff" stroke="#7c3aed" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H311a5 5 0 0 1 5 5V36Z" fill="#7c3aed"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">requirement_display_field</text>
+<text x="308" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">필수·영역 표시값</text>
+<path d="M0 58H316" stroke="#7c3aed" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="308" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">student_id</text>
+<text x="308" y="71" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">scope</text>
+<text x="308" y="90" font-size="9.5" fill="#64748b" text-anchor="end">ENUM(PROGRESS,AUDIT)</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">section</text>
+<text x="308" y="109" font-size="9.5" fill="#64748b" text-anchor="end">ENUM(REQUIRED,DISTRIBUTION)</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">sequence</text>
+<text x="308" y="128" font-size="9.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">label</text>
+<text x="308" y="147" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(100)</text>
+<text x="42" y="166" font-size="10.5" fill="#0f172a">value</text>
+<text x="308" y="166" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+</g>
+<g class="table" data-name="liberal_arts_credit" transform="translate(345 1914)">
+<rect width="250" height="156" rx="5" fill="#fff" stroke="#7c3aed" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H245a5 5 0 0 1 5 5V36Z" fill="#7c3aed"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">liberal_arts_credit</text>
+<text x="242" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">교양 이수학점</text>
+<path d="M0 58H250" stroke="#7c3aed" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="242" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">student_id</text>
+<text x="242" y="71" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">scope</text>
+<text x="242" y="90" font-size="9.5" fill="#64748b" text-anchor="end">ENUM(PROGRESS,AUDIT)</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">sequence</text>
+<text x="242" y="109" font-size="9.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">label</text>
+<text x="242" y="128" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">credits</text>
+<text x="242" y="147" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(4,1)?</text>
+</g>
+<g class="table" data-name="major_credit" transform="translate(1124 2142)">
+<rect width="249" height="232" rx="5" fill="#fff" stroke="#7c3aed" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H244a5 5 0 0 1 5 5V36Z" fill="#7c3aed"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">major_credit</text>
+<text x="241" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">전공 이수학점</text>
+<path d="M0 58H249" stroke="#7c3aed" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="241" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">student_id</text>
+<text x="241" y="71" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">scope</text>
+<text x="241" y="90" font-size="9.5" fill="#64748b" text-anchor="end">ENUM(PROGRESS,AUDIT)</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">sequence</text>
+<text x="241" y="109" font-size="9.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">type_label</text>
+<text x="241" y="128" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(30)</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">major_name</text>
+<text x="241" y="147" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(100)?</text>
+<text x="42" y="166" font-size="10.5" fill="#0f172a">basic_credits</text>
+<text x="241" y="166" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(4,1)?</text>
+<text x="42" y="185" font-size="10.5" fill="#0f172a">required_credits</text>
+<text x="241" y="185" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(4,1)?</text>
+<text x="42" y="204" font-size="10.5" fill="#0f172a">elective_credits</text>
+<text x="241" y="204" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(4,1)?</text>
+<text x="42" y="223" font-size="10.5" fill="#0f172a">total_credits</text>
+<text x="241" y="223" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(4,1)?</text>
+</g>
+<g class="table" data-name="graduation_requirement" transform="translate(303 1268)">
+<rect width="283" height="137" rx="5" fill="#fff" stroke="#7c3aed" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H278a5 5 0 0 1 5 5V36Z" fill="#7c3aed"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">graduation_requirement</text>
+<text x="275" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">트랙별 졸업요건</text>
+<path d="M0 58H283" stroke="#7c3aed" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="275" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">department_id</text>
+<text x="275" y="71" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">sequence</text>
+<text x="275" y="90" font-size="9.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">requirement_text</text>
+<text x="275" y="109" font-size="9.5" fill="#64748b" text-anchor="end">TEXT</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">notes</text>
+<text x="275" y="128" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+</g>
+<g class="table" data-name="graduation_record" transform="translate(302 1439)">
+<rect width="293" height="232" rx="5" fill="#fff" stroke="#7c3aed" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H288a5 5 0 0 1 5 5V36Z" fill="#7c3aed"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">graduation_record</text>
+<text x="285" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">졸업사항</text>
+<path d="M0 58H293" stroke="#7c3aed" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">student_id</text>
+<text x="285" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">academic_year</text>
+<text x="285" y="71" font-size="9.5" fill="#64748b" text-anchor="end">SMALLINT?</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">period_text</text>
+<text x="285" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)?</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">major_name</text>
+<text x="285" y="109" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(100)?</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">degree_name</text>
+<text x="285" y="128" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">minor_name</text>
+<text x="285" y="147" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(100)?</text>
+<text x="42" y="166" font-size="10.5" fill="#0f172a">double_major_name</text>
+<text x="285" y="166" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(100)?</text>
+<text x="42" y="185" font-size="10.5" fill="#0f172a">double_major_degree_name</text>
+<text x="285" y="185" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(50)?</text>
+<text x="42" y="204" font-size="10.5" fill="#0f172a">graduated_on</text>
+<text x="285" y="204" font-size="9.5" fill="#64748b" text-anchor="end">DATE?</text>
+<text x="42" y="223" font-size="10.5" fill="#0f172a">graduation_type</text>
+<text x="285" y="223" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(30)?</text>
+</g>
+<g class="table" data-name="course" transform="translate(1149 372)">
+<rect width="242" height="232" rx="5" fill="#fff" stroke="#be123c" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H237a5 5 0 0 1 5 5V36Z" fill="#be123c"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">course</text>
+<text x="234" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">e-Class 강좌</text>
+<path d="M0 58H242" stroke="#be123c" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="234" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">term_id</text>
+<text x="234" y="71" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)</text>
+<text x="8" y="90" font-size="8.5" font-weight="700" fill="#1d4ed8">FK UK</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">offering_id</text>
+<text x="234" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(60)?</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">name</text>
+<text x="234" y="109" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(100)</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">type</text>
+<text x="234" y="128" font-size="9.5" fill="#64748b" text-anchor="end">ENUM(re,on,op,ec)</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">label</text>
+<text x="234" y="147" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(30)</text>
+<text x="42" y="166" font-size="10.5" fill="#0f172a">sub_label</text>
+<text x="234" y="166" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(30)?</text>
+<text x="42" y="185" font-size="10.5" fill="#0f172a">total_weeks</text>
+<text x="234" y="185" font-size="9.5" fill="#64748b" text-anchor="end">TINYINT</text>
+<text x="42" y="204" font-size="10.5" fill="#0f172a">grades_visible</text>
+<text x="234" y="204" font-size="9.5" fill="#64748b" text-anchor="end">BOOLEAN</text>
+<text x="42" y="223" font-size="10.5" fill="#0f172a">attendance_rule</text>
+<text x="234" y="223" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(200)?</text>
+</g>
+<g class="table" data-name="course_member" transform="translate(1579.3 1409)">
+<rect width="194" height="80" rx="5" fill="#fff" stroke="#be123c" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H189a5 5 0 0 1 5 5V36Z" fill="#be123c"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">course_member</text>
+<text x="186" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">강좌 수강생</text>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">course_id</text>
+<text x="186" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a" font-weight="700">student_id</text>
+<text x="186" y="71" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+</g>
+<g class="table" data-name="course_week" transform="translate(1609 410)">
+<rect width="190" height="156" rx="5" fill="#fff" stroke="#be123c" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H185a5 5 0 0 1 5 5V36Z" fill="#be123c"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">course_week</text>
+<text x="182" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">주차</text>
+<path d="M0 58H190" stroke="#be123c" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="182" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK UK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">course_id</text>
+<text x="182" y="71" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="90" font-size="8.5" font-weight="700" fill="#64748b">UK</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">week_no</text>
+<text x="182" y="90" font-size="9.5" fill="#64748b" text-anchor="end">TINYINT</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">name</text>
+<text x="182" y="109" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(60)</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">start_date</text>
+<text x="182" y="128" font-size="9.5" fill="#64748b" text-anchor="end">DATE?</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">end_date</text>
+<text x="182" y="147" font-size="9.5" fill="#64748b" text-anchor="end">DATE?</text>
+</g>
+<g class="table" data-name="activity_type" transform="translate(1694 600)">
+<rect width="190" height="80" rx="5" fill="#fff" stroke="#be123c" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H185a5 5 0 0 1 5 5V36Z" fill="#be123c"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">activity_type</text>
+<text x="182" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">활동 유형</text>
+<path d="M0 58H190" stroke="#be123c" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">code</text>
+<text x="182" y="52" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(10)</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">label</text>
+<text x="182" y="71" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(20)</text>
+</g>
+<g class="table" data-name="activity" transform="translate(1990 1162)">
+<rect width="223" height="175" rx="5" fill="#fff" stroke="#be123c" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H218a5 5 0 0 1 5 5V36Z" fill="#be123c"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">activity</text>
+<text x="215" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">학습 활동</text>
+<path d="M0 58H223" stroke="#be123c" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="215" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">week_id</text>
+<text x="215" y="71" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="90" font-size="8.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">type_code</text>
+<text x="215" y="90" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(10)</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">name</text>
+<text x="215" y="109" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(200)</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">description</text>
+<text x="215" y="128" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">sequence</text>
+<text x="215" y="147" font-size="9.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="42" y="166" font-size="10.5" fill="#0f172a">external_url</text>
+<text x="215" y="166" font-size="9.5" fill="#64748b" text-anchor="end">VARCHAR(500)?</text>
+</g>
+<g class="table" data-name="vod" transform="translate(2342 1979)">
+<rect width="217" height="118" rx="5" fill="#fff" stroke="#be123c" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H212a5 5 0 0 1 5 5V36Z" fill="#be123c"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">vod</text>
+<text x="209" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">동영상</text>
+<path d="M0 58H217" stroke="#be123c" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">activity_id</text>
+<text x="209" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">available_from</text>
+<text x="209" y="71" font-size="9.5" fill="#64748b" text-anchor="end">DATETIME?</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">available_until</text>
+<text x="209" y="90" font-size="9.5" fill="#64748b" text-anchor="end">DATETIME?</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">duration_sec</text>
+<text x="209" y="109" font-size="9.5" fill="#64748b" text-anchor="end">INT</text>
+</g>
+<g class="table" data-name="assignment" transform="translate(2348.5 1191)">
+<rect width="204" height="118" rx="5" fill="#fff" stroke="#be123c" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H199a5 5 0 0 1 5 5V36Z" fill="#be123c"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">assignment</text>
+<text x="196" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">과제</text>
+<path d="M0 58H204" stroke="#be123c" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">activity_id</text>
+<text x="196" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">due_at</text>
+<text x="196" y="71" font-size="9.5" fill="#64748b" text-anchor="end">DATETIME?</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">content_html</text>
+<text x="196" y="90" font-size="9.5" fill="#64748b" text-anchor="end">TEXT</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">max_grade</text>
+<text x="196" y="109" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(5,2)?</text>
+</g>
+<g class="table" data-name="submission" transform="translate(2631 1818)">
+<rect width="223" height="175" rx="5" fill="#fff" stroke="#be123c" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H218a5 5 0 0 1 5 5V36Z" fill="#be123c"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">submission</text>
+<text x="215" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">과제 제출</text>
+<path d="M0 58H223" stroke="#be123c" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="215" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK UK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">assignment_id</text>
+<text x="215" y="71" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="90" font-size="8.5" font-weight="700" fill="#1d4ed8">FK UK</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">student_id</text>
+<text x="215" y="90" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">submitted_at</text>
+<text x="215" y="109" font-size="9.5" fill="#64748b" text-anchor="end">DATETIME?</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">last_modified_at</text>
+<text x="215" y="128" font-size="9.5" fill="#64748b" text-anchor="end">DATETIME?</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">grade</text>
+<text x="215" y="147" font-size="9.5" fill="#64748b" text-anchor="end">DECIMAL(5,2)?</text>
+<text x="42" y="166" font-size="10.5" fill="#0f172a">feedback</text>
+<text x="215" y="166" font-size="9.5" fill="#64748b" text-anchor="end">TEXT?</text>
+</g>
+<g class="table" data-name="vod_progress" transform="translate(2631 2027)">
+<rect width="222" height="137" rx="5" fill="#fff" stroke="#be123c" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H217a5 5 0 0 1 5 5V36Z" fill="#be123c"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">vod_progress</text>
+<text x="214" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">동영상 학습 현황</text>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">vod_id</text>
+<text x="214" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<path d="M0 77H222" stroke="#be123c" stroke-opacity=".3"/>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#b45309">PK FK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a" font-weight="700">student_id</text>
+<text x="214" y="71" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">study_sec</text>
+<text x="214" y="90" font-size="9.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">view_count</text>
+<text x="214" y="109" font-size="9.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">attended</text>
+<text x="214" y="128" font-size="9.5" fill="#64748b" text-anchor="end">BOOLEAN</text>
+</g>
+<g class="table" data-name="offline_attendance" transform="translate(1967 1371)">
+<rect width="293" height="156" rx="5" fill="#fff" stroke="#be123c" stroke-width="1.3"/>
+<path d="M0 36V5a5 5 0 0 1 5-5H288a5 5 0 0 1 5 5V36Z" fill="#be123c"/>
+<text x="8" y="23" font-size="12.5" font-weight="700" fill="#fff">offline_attendance</text>
+<text x="285" y="23" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="system-ui, sans-serif">오프라인 출석</text>
+<path d="M0 58H293" stroke="#be123c" stroke-opacity=".3"/>
+<text x="8" y="52" font-size="8.5" font-weight="700" fill="#b45309">PK</text>
+<text x="42" y="52" font-size="10.5" fill="#0f172a" font-weight="700">id</text>
+<text x="285" y="52" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="71" font-size="8.5" font-weight="700" fill="#1d4ed8">FK UK</text>
+<text x="42" y="71" font-size="10.5" fill="#0f172a">course_id</text>
+<text x="285" y="71" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="90" font-size="8.5" font-weight="700" fill="#1d4ed8">FK UK</text>
+<text x="42" y="90" font-size="10.5" fill="#0f172a">student_id</text>
+<text x="285" y="90" font-size="9.5" fill="#64748b" text-anchor="end">BIGINT</text>
+<text x="8" y="109" font-size="8.5" font-weight="700" fill="#64748b">UK</text>
+<text x="42" y="109" font-size="10.5" fill="#0f172a">attend_date</text>
+<text x="285" y="109" font-size="9.5" fill="#64748b" text-anchor="end">DATE</text>
+<text x="8" y="128" font-size="8.5" font-weight="700" fill="#64748b">UK</text>
+<text x="42" y="128" font-size="10.5" fill="#0f172a">period</text>
+<text x="285" y="128" font-size="9.5" fill="#64748b" text-anchor="end">TINYINT</text>
+<text x="42" y="147" font-size="10.5" fill="#0f172a">status</text>
+<text x="285" y="147" font-size="9.5" fill="#64748b" text-anchor="end">ENUM(ATTENDED,ABSENT,LATE,ETC)</text>
+</g>
+</g></svg>

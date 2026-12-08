@@ -1,0 +1,47 @@
+---
+// 카드 보기: 분야마다 한 단씩, 결정을 지정 순서의 카드로 놓는다. 서비스 활동 찾기의 진열대(FE features/activities의 Shelf)와 같은 짜임 · 같은 카드다.
+// HTML에 그대로 있어서 스크립트가 꺼져 있어도 읽힌다.
+import { CATS, branchOf, catOf, postUrl, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+const shelves = CATS.map((cat) => ({ cat, posts: posts.filter((p) => catOf(p).id === cat.id) })).filter((s) => s.posts.length);
+---
+
+<div class="shelves">
+  {posts.length === 0 && <p class="empty">아직 남긴 결정이 없어요.</p>}
+  {
+    shelves.map(({ cat, posts: list }) => (
+      <section class="shelf" data-category={cat.id} id={`b-${cat.id}`}>
+        <header>
+          <h2>{cat.name}</h2>
+          {cat.desc && <small>{cat.desc}</small>}
+        </header>
+        <div class="grid">
+          {list.map((p) => {
+            const b = branchOf(p.data.branch);
+            return (
+              <a class="card" href={postUrl(p.id)}>
+                <header>
+                  <span class="cardIcon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="16" height="16">
+                      <circle cx="8" cy="8" r="7" fill="var(--category-halo)" />
+                      <circle cx="8" cy="8" r="3.2" fill="var(--category-color)" />
+                    </svg>
+                  </span>
+                  <strong>{p.data.title}</strong>
+                  {b.parent && <span class="due">{b.name}</span>}
+                </header>
+                <div class="whatBox">
+                  <p class="what">{p.data.decided}</p>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    ))
+  }
+</div>

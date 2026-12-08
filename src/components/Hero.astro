@@ -1,0 +1,11 @@
+---
+// 첫 화면 머리: 이 페이지가 무엇인지(제목 · 소개)와 어디서부터 읽으면 되는지
+import { SITE } from '../data/site';
+---
+
+<section class="hero wrap">
+  <div>
+    <h1><span>{SITE.hero.title[0]}</span><b>{SITE.hero.title[1]}</b></h1>
+    <div class="lead">{SITE.hero.lead.map((line) => <p>{line}</p>)}</div>
+  </div>
+</section>

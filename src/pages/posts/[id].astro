@@ -1,0 +1,101 @@
+---
+// 글 한 편: 무엇을 정했는지(머리) → 본문 → 이어 읽을 글. 옆에는 같은 분야의 결정이 엮인 순서대로 놓인다.
+import { render } from 'astro:content';
+import Thread from '../../components/Thread.astro';
+import Base from '../../layouts/Base.astro';
+import { BRANCHES } from '../../data/branches';
+import { branchOf, catOf, catUrl, laneName, loadPosts, postUrl, readingOrder, threadOf, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const { posts } = await loadPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { posts } = await loadPosts();
+const { Content } = await render(post);
+const base = import.meta.env.BASE_URL;
+const branch = branchOf(post.data.branch);
+const cat = catOf(post);
+// 앞 · 다음 글: 분야 순서대로, 분야 안에서는 엮인 순서대로(옆의 목록과 같은 순서)
+const order = readingOrder(posts);
+const at = order.findIndex((p) => p.id === post.id);
+const prev = order[at - 1];
+const next = order[at + 1];
+const stepLabel = (p: Post, word: string) => (catOf(p).id === cat.id ? `${word} 결정` : `${word} 분야 · ${catOf(p).name}`);
+// 이 글이 갈라진 주제의 첫 글이면 갈라져 나온 글을, 이 글에서 갈라진 주제가 있으면 그 첫 글을 잇는다
+const isFirst = posts.find((p) => p.data.branch === branch.id)?.id === post.id;
+const origin = isFirst && branch.from ? posts.find((p) => p.id === branch.from) : undefined;
+const kids = BRANCHES.filter((b) => b.from === post.id)
+  .map((b) => ({ b, first: posts.find((p) => p.data.branch === b.id) }))
+  .filter((k) => k.first);
+---
+
+<Base title={post.data.title} description={post.data.decided} postId={post.id}>
+  <div class="post-surface" aria-hidden="true"></div>
+  <div class="post wrap" data-category={cat.id}>
+    <article>
+      <a class="back" href={base}>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"></path></svg>
+        모든 결정
+      </a>
+      <header>
+        <p class="meta">
+          <a href={catUrl(cat.id)}>{laneName(post)}</a>
+        </p>
+        <h1>{post.data.title}</h1>
+        <p class="decided"><span>결정</span>{post.data.decided}</p>
+        {
+          origin && (
+            <a class="fork-note" href={postUrl(origin.id)}>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5V7a3 3 0 0 0 3 3h5.5M10 7.5l2.5 2.5-2.5 2.5" /></svg>
+              <span><b>{origin.data.title}</b>에서 갈라져 나온 주제예요</span>
+            </a>
+          )
+        }
+      </header>
+      <div class="prose"><Content /></div>
+      {
+        kids.map(({ b, first }) => (
+          <a class="fork-note" href={postUrl(first!.id)}>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5V7a3 3 0 0 0 3 3h5.5M10 7.5l2.5 2.5-2.5 2.5" /></svg>
+            <span>여기서 <b>{b.name}</b> 주제가 갈라져 나왔어요 · <b>{first!.data.title}</b></span>
+          </a>
+        ))
+      }
+      <nav class="pn" aria-label="이어 읽기">
+        {
+          prev ? (
+            <a href={postUrl(prev.id)} rel="prev">
+              <span class="l">{stepLabel(prev, '이전')}</span>
+              <span class="t">{prev.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next ? (
+            <a class="nx" href={postUrl(next.id)} rel="next">
+              <span class="l">{stepLabel(next, '다음')}</span>
+              <span class="t">{next.data.title}</span>
+            </a>
+          ) : (
+            <a class="nx" href={base}>
+              <span class="l">마지막 결정까지 읽었어요</span>
+              <span class="t">모든 결정으로 돌아가기</span>
+            </a>
+          )
+        }
+      </nav>
+    </article>
+    <aside class="thread" data-category={cat.id} aria-label={`${cat.name} 분야의 결정`}>
+      <p class="th-cat"><a href={catUrl(cat.id)}>{cat.name}</a></p>
+      {cat.desc && <p class="th-desc">{cat.desc}</p>}
+      <Thread nodes={threadOf(posts, cat)} now={post.id} />
+    </aside>
+  </div>
+</Base>

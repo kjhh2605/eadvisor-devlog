@@ -1,0 +1,30 @@
+---
+// 한 분야의 결정을 엮인 순서대로 그린다(글 페이지 옆). 글 아래에 거기서 갈라져 나온 주제의 글이 한 칸 들여 매달린다.
+import { postUrl, type ThreadNode } from '../lib/posts';
+
+interface Props {
+  nodes: ThreadNode[];
+  /** 지금 읽고 있는 글의 id */
+  now: string;
+}
+const { nodes, now } = Astro.props;
+---
+
+<ol>
+  {
+    nodes.map((n) => (
+      <li class:list={['it', { now: n.post.id === now, forked: n.forks.length > 0 }]} data-p={n.post.id}>
+        <a href={postUrl(n.post.id)} aria-current={n.post.id === now ? 'page' : undefined}>
+          <span class="dot" aria-hidden="true" />
+          <span class="t">{n.post.data.title}</span>
+        </a>
+        {n.forks.map((f) => (
+          <div class="fork">
+            <p>{f.branch.name}</p>
+            <Astro.self nodes={f.nodes} now={now} />
+          </div>
+        ))}
+      </li>
+    ))
+  }
+</ol>
